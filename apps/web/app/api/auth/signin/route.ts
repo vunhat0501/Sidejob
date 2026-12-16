@@ -20,14 +20,22 @@ export async function POST(req: NextRequest) {
     if (!backendRes.ok) {
       return NextResponse.json(data, { status: backendRes.status });
     }
-    const response = NextResponse.json({ success: true });
+    const response = NextResponse.json({
+      success: true,
+      data: {
+        id: data.data?.id,
+        name: data.data?.name,
+        email: data.data?.email,
+        role: data.data?.role,
+      },
+    });
     const accessToken = data.data?.accessToken;
     const refreshToken = data.data?.refreshToken;
     const cookieStore = await cookies();
     if (accessToken) {
       cookieStore.set('access_token', accessToken, {
         httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
+        secure: env.NODE_ENV === 'production',
         sameSite: 'lax',
         path: '/',
         maxAge: 15 * 60, // 15 mins
@@ -37,7 +45,7 @@ export async function POST(req: NextRequest) {
     if (refreshToken) {
       cookieStore.set('refresh_token', refreshToken, {
         httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
+        secure: env.NODE_ENV === 'production',
         sameSite: 'lax',
         path: '/',
         maxAge: 7 * 24 * 60 * 60, // 7 days

@@ -1,4 +1,3 @@
-import { env } from '@/config/env.config';
 import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
 
 interface CustomAxiosRequestConfig extends InternalAxiosRequestConfig {
