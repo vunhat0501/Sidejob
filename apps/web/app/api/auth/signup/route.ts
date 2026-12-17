@@ -19,7 +19,18 @@ export async function POST(req: NextRequest) {
     if (!backendRes.ok) {
       return NextResponse.json(data, { status: backendRes.status });
     }
-    return NextResponse.json(data, { status: 201 });
+    return NextResponse.json(
+      {
+        success: true,
+        data: {
+          id: data.data?.id,
+          name: data.data?.name,
+          email: data.data?.email,
+          role: data.data?.role,
+        },
+      },
+      { status: 201 },
+    );
   } catch (error) {
     console.error('Signup API Error:', error);
     return NextResponse.json(

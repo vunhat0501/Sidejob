@@ -31,9 +31,9 @@ const envSchema = z.object({
     .enum(['development', 'production', 'test'])
     .default('development'),
 
-  JWT_SECRET: z.string().default('secret'),
+  JWT_SECRET: z.string(),
   JWT_EXPIRES_IN: z.coerce.number().default(300),
-  REFRESH_JWT_SECRET: z.string().default('secret'),
+  REFRESH_JWT_SECRET: z.string(),
   REFRESH_JWT_EXPIRES_IN: z.coerce.number().default(604800),
 });
 

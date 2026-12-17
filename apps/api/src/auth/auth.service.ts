@@ -31,7 +31,7 @@ export class AuthService {
     private readonly refreshTokenConfig: ConfigType<typeof refreshConfig>,
   ) {}
 
-  async createUser(createAuthDto: CreateAuthDto) {
+  async createUser(createAuthDto: CreateAuthDto): Promise<AuthenticatedUser> {
     const user = await this.userService.findByEmail(createAuthDto.email);
     if (user) {
       throw new ConflictException('User already exists');
@@ -51,7 +51,14 @@ export class AuthService {
         user: savedUser,
       });
 
-      return transactionalEntityManager.save(Auth, newAuth);
+      await transactionalEntityManager.save(Auth, newAuth);
+
+      return {
+        id: savedUser.id,
+        name: savedUser.userName,
+        email: savedUser.email,
+        role: savedUser.role,
+      };
     });
   }
 

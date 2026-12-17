@@ -1,4 +1,5 @@
 import { User } from '@/user/entities/user.entity';
+import { Exclude } from 'class-transformer';
 import {
   Column,
   CreateDateColumn,
@@ -18,6 +19,7 @@ export class Auth {
   @PrimaryGeneratedColumn('increment')
   id: number;
 
+  @Exclude()
   @Column({ name: 'hashed_password', nullable: true })
   hashedPassword: string;
 
@@ -30,6 +32,7 @@ export class Auth {
   @Column({ name: 'email_verified', default: false })
   emailVerified: boolean;
 
+  @Exclude()
   @Index({ unique: true })
   @Column({ name: 'refresh_token', nullable: true })
   refreshToken: string;
